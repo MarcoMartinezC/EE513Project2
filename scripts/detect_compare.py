@@ -44,6 +44,21 @@ from isp.metrics import mean_std
 from isp.rawio import find_raws, load_raw
 
 
+
+def iso_from_exif(path):
+    """ISO from the file's EXIF (DSC_xxxx names carry no ISO)."""
+    try:
+        import exifread
+
+        with open(path, "rb") as f:
+            tags = exifread.process_file(f, details=False)
+        for key in ("EXIF ISOSpeedRatings", "EXIF PhotographicSensitivity", "Image ISOSpeedRatings"):
+            if key in tags:
+                return int(str(tags[key].values[0]))
+    except Exception:  # noqa: BLE001
+        return None
+    return None
+
 def renderings(base: list) -> dict[str, list]:
     return {
         "ours": base,
@@ -91,7 +106,7 @@ def main():
             continue
         frame = load_raw(raw_path, C.black_rggb(cfg), C.white_level(cfg))
         ctx = build_context(cfg, calib, frame.black_rggb, frame.white, frame.mosaic.shape, "full",
-                            iso=args.iso or cliutil.iso_from_path(raw_path))
+                            iso=(iso := args.iso or iso_from_exif(raw_path) or cliutil.iso_from_path(raw_path)))
         if args.wb == "as-shot":
             if frame.as_shot_wb is None:
                 raise SystemExit(f"{raw_path.name}: no as-shot white balance in the file")
@@ -115,7 +130,7 @@ def main():
             for name, d in dets.items()
         }
         _overlay(images, dets, det.categories, fig_dir / f"{raw_path.stem}.jpg")
-        print(raw_path.stem + ": " + "  ".join(f"{n} {len(d)}" for n, d in dets.items()))
+        print(f"{raw_path.stem} (ISO {iso}): " + "  ".join(f"{n} {len(d)}" for n, d in dets.items()))
 
     names = list(next(iter(per_scene.values())).keys()) if per_scene else []
     agg = {}

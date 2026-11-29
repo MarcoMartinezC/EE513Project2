@@ -4,101 +4,101 @@
   "iou": 0.5,
   "white_balance": "as-shot",
   "reference": "camera_jpeg",
-  "n_scenes": 6,
+  "n_scenes": 14,
   "uncertainty": "std over scenes (ddof=1)",
   "aggregate": {
     "camera_jpeg": {
       "count_per_scene": [
-        1.5,
-        1.0488088481701516
+        2.2857142857142856,
+        1.489892687336984
       ],
       "mean_confidence": [
-        0.867041265964508,
-        0.14124733374652437
+        0.8963282704353333,
+        0.09747877374931353
       ]
     },
     "ours": {
       "count_per_scene": [
-        1.0,
-        0.6324555320336759
+        2.142857142857143,
+        1.7478401113789142
       ],
       "mean_confidence": [
-        0.9086032509803772,
-        0.1429955380931283
+        0.9030049993441656,
+        0.08545610032307742
       ],
       "f1_vs_reference": [
-        0.8555555555555555,
-        0.1655518269527927
+        0.8829004329004329,
+        0.17423018967022513
       ]
     },
     "minimal": {
       "count_per_scene": [
-        0.6666666666666666,
-        0.5163977794943223
+        1.7142857142857142,
+        1.3259870882635916
       ],
       "mean_confidence": [
-        0.891099140048027,
-        0.12859317092630804
+        0.8605290055274963,
+        0.13471121304776068
       ],
       "f1_vs_reference": [
-        0.6944444444444443,
-        0.40023141454061945
+        0.8231292517006802,
+        0.30300464732675675
       ]
     },
     "no_denoise": {
       "count_per_scene": [
-        0.8333333333333334,
-        0.408248290463863
+        2.2142857142857144,
+        1.8471837786446457
       ],
       "mean_confidence": [
-        0.9632297277450561,
-        0.05136653145562172
+        0.9229539495248061,
+        0.07245838526853642
       ],
       "f1_vs_reference": [
-        0.8055555555555555,
-        0.22152668930418762
+        0.8749639249639249,
+        0.17098623104211688
       ]
     },
     "no_ccm": {
       "count_per_scene": [
-        1.0,
-        0.6324555320336759
+        2.142857142857143,
+        1.6574838603294897
       ],
       "mean_confidence": [
-        0.8917877197265625,
-        0.10458562657946259
+        0.8855699530014625,
+        0.08026981965095958
       ],
       "f1_vs_reference": [
-        0.8611111111111112,
-        0.22152668930418762
+        0.8835188620902906,
+        0.18359253960500116
       ]
     },
     "no_sharpen": {
       "count_per_scene": [
-        1.0,
-        0.6324555320336759
+        2.142857142857143,
+        1.7478401113789142
       ],
       "mean_confidence": [
-        0.9089851975440979,
-        0.14243932470951992
+        0.9016994146200327,
+        0.08666999932602382
       ],
       "f1_vs_reference": [
-        0.8555555555555555,
-        0.1655518269527927
+        0.8829004329004329,
+        0.17423018967022513
       ]
     },
     "linear_tone": {
       "count_per_scene": [
-        0.6666666666666666,
-        0.5163977794943223
+        1.9285714285714286,
+        1.4392458342578487
       ],
       "mean_confidence": [
-        0.8232978731393814,
-        0.20629691494177227
+        0.8209565419417161,
+        0.16850153100710002
       ],
       "f1_vs_reference": [
-        0.6944444444444443,
-        0.40023141454061945
+        0.8293650793650793,
+        0.31158715541544507
       ]
     }
   },
@@ -114,7 +114,7 @@
       },
       "ours": {
         "count": 1,
-        "mean_confidence": 0.9997183680534363,
+        "mean_confidence": 0.9997531771659851,
         "vs_reference": {
           "matched": 1,
           "n_test": 1,
@@ -159,7 +159,7 @@
       },
       "no_ccm": {
         "count": 2,
-        "mean_confidence": 0.7742904424667358,
+        "mean_confidence": 0.7710886001586914,
         "vs_reference": {
           "matched": 2,
           "n_test": 2,
@@ -175,7 +175,7 @@
       },
       "no_sharpen": {
         "count": 1,
-        "mean_confidence": 0.9997246861457825,
+        "mean_confidence": 0.9997528195381165,
         "vs_reference": {
           "matched": 1,
           "n_test": 1,
@@ -190,7 +190,7 @@
       },
       "linear_tone": {
         "count": 1,
-        "mean_confidence": 0.9993650317192078,
+        "mean_confidence": 0.9993407130241394,
         "vs_reference": {
           "matched": 1,
           "n_test": 1,
@@ -214,7 +214,7 @@
       },
       "ours": {
         "count": 1,
-        "mean_confidence": 0.9994303584098816,
+        "mean_confidence": 0.9993820190429688,
         "vs_reference": {
           "matched": 1,
           "n_test": 1,
@@ -259,7 +259,7 @@
       },
       "no_ccm": {
         "count": 1,
-        "mean_confidence": 0.9993962049484253,
+        "mean_confidence": 0.9993594288825989,
         "vs_reference": {
           "matched": 1,
           "n_test": 1,
@@ -274,7 +274,7 @@
       },
       "no_sharpen": {
         "count": 1,
-        "mean_confidence": 0.999421238899231,
+        "mean_confidence": 0.9993693232536316,
         "vs_reference": {
           "matched": 1,
           "n_test": 1,
@@ -289,7 +289,7 @@
       },
       "linear_tone": {
         "count": 1,
-        "mean_confidence": 0.9984489679336548,
+        "mean_confidence": 0.9983940720558167,
         "vs_reference": {
           "matched": 1,
           "n_test": 1,
@@ -313,7 +313,7 @@
       },
       "ours": {
         "count": 1,
-        "mean_confidence": 0.9992749094963074,
+        "mean_confidence": 0.9993711113929749,
         "vs_reference": {
           "matched": 1,
           "n_test": 1,
@@ -358,7 +358,7 @@
       },
       "no_ccm": {
         "count": 1,
-        "mean_confidence": 0.9995424747467041,
+        "mean_confidence": 0.9992019534111023,
         "vs_reference": {
           "matched": 1,
           "n_test": 1,
@@ -373,7 +373,7 @@
       },
       "no_sharpen": {
         "count": 1,
-        "mean_confidence": 0.9992740750312805,
+        "mean_confidence": 0.9993795156478882,
         "vs_reference": {
           "matched": 1,
           "n_test": 1,
@@ -388,7 +388,7 @@
       },
       "linear_tone": {
         "count": 1,
-        "mean_confidence": 0.6941676139831543,
+        "mean_confidence": 0.7500499486923218,
         "vs_reference": {
           "matched": 1,
           "n_test": 1,
@@ -498,7 +498,7 @@
       },
       "ours": {
         "count": 1,
-        "mean_confidence": 0.8719428181648254,
+        "mean_confidence": 0.8765293955802917,
         "vs_reference": {
           "matched": 1,
           "n_test": 1,
@@ -541,7 +541,7 @@
       },
       "no_ccm": {
         "count": 1,
-        "mean_confidence": 0.8742191791534424,
+        "mean_confidence": 0.8763887286186218,
         "vs_reference": {
           "matched": 1,
           "n_test": 1,
@@ -556,7 +556,7 @@
       },
       "no_sharpen": {
         "count": 1,
-        "mean_confidence": 0.8726133704185486,
+        "mean_confidence": 0.8764480352401733,
         "vs_reference": {
           "matched": 1,
           "n_test": 1,
@@ -570,17 +570,19 @@
         ]
       },
       "linear_tone": {
-        "count": 0,
-        "mean_confidence": NaN,
+        "count": 1,
+        "mean_confidence": 0.5134502053260803,
         "vs_reference": {
           "matched": 0,
-          "n_test": 0,
+          "n_test": 1,
           "n_ref": 2,
-          "precision": NaN,
+          "precision": 0.0,
           "recall": 0.0,
           "f1": 0.0
         },
-        "labels": []
+        "labels": [
+          "bench"
+        ]
       }
     },
     "DSC_2247": {
@@ -594,19 +596,18 @@
         ]
       },
       "ours": {
-        "count": 2,
-        "mean_confidence": 0.6726498007774353,
+        "count": 1,
+        "mean_confidence": 0.7630255222320557,
         "vs_reference": {
-          "matched": 2,
-          "n_test": 2,
+          "matched": 1,
+          "n_test": 1,
           "n_ref": 3,
           "precision": 1.0,
-          "recall": 0.6666666666666666,
-          "f1": 0.8
+          "recall": 0.3333333333333333,
+          "f1": 0.5
         },
         "labels": [
-          "mouse",
-          "dining table"
+          "mouse"
         ]
       },
       "minimal": {
@@ -641,7 +642,7 @@
       },
       "no_ccm": {
         "count": 1,
-        "mean_confidence": 0.8114902973175049,
+        "mean_confidence": 0.8038815855979919,
         "vs_reference": {
           "matched": 1,
           "n_test": 1,
@@ -655,24 +656,8 @@
         ]
       },
       "no_sharpen": {
-        "count": 2,
-        "mean_confidence": 0.673892617225647,
-        "vs_reference": {
-          "matched": 2,
-          "n_test": 2,
-          "n_ref": 3,
-          "precision": 1.0,
-          "recall": 0.6666666666666666,
-          "f1": 0.8
-        },
-        "labels": [
-          "mouse",
-          "dining table"
-        ]
-      },
-      "linear_tone": {
         "count": 1,
-        "mean_confidence": 0.6012098789215088,
+        "mean_confidence": 0.7564106583595276,
         "vs_reference": {
           "matched": 1,
           "n_test": 1,
@@ -683,6 +668,922 @@
         },
         "labels": [
           "mouse"
+        ]
+      },
+      "linear_tone": {
+        "count": 1,
+        "mean_confidence": 0.5913271903991699,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 3,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        },
+        "labels": [
+          "mouse"
+        ]
+      }
+    },
+    "DSC_2248": {
+      "camera_jpeg": {
+        "count": 5,
+        "mean_confidence": 0.9355450868606567,
+        "labels": [
+          "car",
+          "car",
+          "potted plant",
+          "car",
+          "car"
+        ]
+      },
+      "ours": {
+        "count": 6,
+        "mean_confidence": 0.7948175072669983,
+        "vs_reference": {
+          "matched": 4,
+          "n_test": 6,
+          "n_ref": 5,
+          "precision": 0.6666666666666666,
+          "recall": 0.8,
+          "f1": 0.7272727272727272
+        },
+        "labels": [
+          "car",
+          "car",
+          "potted plant",
+          "car",
+          "car",
+          "toilet"
+        ]
+      },
+      "minimal": {
+        "count": 3,
+        "mean_confidence": 0.7188486456871033,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 3,
+          "n_ref": 5,
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1": 0.5
+        },
+        "labels": [
+          "car",
+          "surfboard",
+          "car"
+        ]
+      },
+      "no_denoise": {
+        "count": 6,
+        "mean_confidence": 0.7920510172843933,
+        "vs_reference": {
+          "matched": 4,
+          "n_test": 6,
+          "n_ref": 5,
+          "precision": 0.6666666666666666,
+          "recall": 0.8,
+          "f1": 0.7272727272727272
+        },
+        "labels": [
+          "car",
+          "car",
+          "potted plant",
+          "car",
+          "car",
+          "toilet"
+        ]
+      },
+      "no_ccm": {
+        "count": 6,
+        "mean_confidence": 0.8150870203971863,
+        "vs_reference": {
+          "matched": 3,
+          "n_test": 6,
+          "n_ref": 5,
+          "precision": 0.5,
+          "recall": 0.6,
+          "f1": 0.5454545454545454
+        },
+        "labels": [
+          "car",
+          "car",
+          "potted plant",
+          "car",
+          "car",
+          "toilet"
+        ]
+      },
+      "no_sharpen": {
+        "count": 6,
+        "mean_confidence": 0.7930617332458496,
+        "vs_reference": {
+          "matched": 4,
+          "n_test": 6,
+          "n_ref": 5,
+          "precision": 0.6666666666666666,
+          "recall": 0.8,
+          "f1": 0.7272727272727272
+        },
+        "labels": [
+          "car",
+          "car",
+          "potted plant",
+          "car",
+          "car",
+          "toilet"
+        ]
+      },
+      "linear_tone": {
+        "count": 4,
+        "mean_confidence": 0.7412974834442139,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 4,
+          "n_ref": 5,
+          "precision": 0.5,
+          "recall": 0.4,
+          "f1": 0.4444444444444445
+        },
+        "labels": [
+          "car",
+          "car",
+          "surfboard",
+          "car"
+        ]
+      }
+    },
+    "DSC_2249": {
+      "camera_jpeg": {
+        "count": 2,
+        "mean_confidence": 0.9769083261489868,
+        "labels": [
+          "vase",
+          "potted plant"
+        ]
+      },
+      "ours": {
+        "count": 2,
+        "mean_confidence": 0.9812160134315491,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "vase",
+          "potted plant"
+        ]
+      },
+      "minimal": {
+        "count": 2,
+        "mean_confidence": 0.9838637709617615,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "potted plant",
+          "vase"
+        ]
+      },
+      "no_denoise": {
+        "count": 2,
+        "mean_confidence": 0.9765594005584717,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "vase",
+          "potted plant"
+        ]
+      },
+      "no_ccm": {
+        "count": 2,
+        "mean_confidence": 0.9842429161071777,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "vase",
+          "potted plant"
+        ]
+      },
+      "no_sharpen": {
+        "count": 2,
+        "mean_confidence": 0.9807872772216797,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "vase",
+          "potted plant"
+        ]
+      },
+      "linear_tone": {
+        "count": 2,
+        "mean_confidence": 0.9915047287940979,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "potted plant",
+          "vase"
+        ]
+      }
+    },
+    "DSC_2250": {
+      "camera_jpeg": {
+        "count": 2,
+        "mean_confidence": 0.965167760848999,
+        "labels": [
+          "teddy bear",
+          "donut"
+        ]
+      },
+      "ours": {
+        "count": 3,
+        "mean_confidence": 0.8603374361991882,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 3,
+          "n_ref": 2,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "labels": [
+          "teddy bear",
+          "donut",
+          "baseball glove"
+        ]
+      },
+      "minimal": {
+        "count": 2,
+        "mean_confidence": 0.9794828295707703,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "teddy bear",
+          "donut"
+        ]
+      },
+      "no_denoise": {
+        "count": 3,
+        "mean_confidence": 0.8253129124641418,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 3,
+          "n_ref": 2,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "labels": [
+          "teddy bear",
+          "donut",
+          "baseball glove"
+        ]
+      },
+      "no_ccm": {
+        "count": 3,
+        "mean_confidence": 0.8747190833091736,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 3,
+          "n_ref": 2,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "labels": [
+          "teddy bear",
+          "donut",
+          "baseball glove"
+        ]
+      },
+      "no_sharpen": {
+        "count": 3,
+        "mean_confidence": 0.8499162197113037,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 3,
+          "n_ref": 2,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "labels": [
+          "teddy bear",
+          "donut",
+          "baseball glove"
+        ]
+      },
+      "linear_tone": {
+        "count": 2,
+        "mean_confidence": 0.9662535190582275,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "teddy bear",
+          "donut"
+        ]
+      }
+    },
+    "DSC_2251": {
+      "camera_jpeg": {
+        "count": 4,
+        "mean_confidence": 0.8151957988739014,
+        "labels": [
+          "tie",
+          "kite",
+          "tie",
+          "bird"
+        ]
+      },
+      "ours": {
+        "count": 4,
+        "mean_confidence": 0.7995016574859619,
+        "vs_reference": {
+          "matched": 4,
+          "n_test": 4,
+          "n_ref": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "tie",
+          "kite",
+          "tie",
+          "bird"
+        ]
+      },
+      "minimal": {
+        "count": 3,
+        "mean_confidence": 0.7567014098167419,
+        "vs_reference": {
+          "matched": 3,
+          "n_test": 3,
+          "n_ref": 4,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571
+        },
+        "labels": [
+          "tie",
+          "bird",
+          "kite"
+        ]
+      },
+      "no_denoise": {
+        "count": 5,
+        "mean_confidence": 0.8172446489334106,
+        "vs_reference": {
+          "matched": 4,
+          "n_test": 5,
+          "n_ref": 4,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.888888888888889
+        },
+        "labels": [
+          "tie",
+          "tv",
+          "kite",
+          "tie",
+          "bird"
+        ]
+      },
+      "no_ccm": {
+        "count": 3,
+        "mean_confidence": 0.8117719292640686,
+        "vs_reference": {
+          "matched": 3,
+          "n_test": 3,
+          "n_ref": 4,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571
+        },
+        "labels": [
+          "tie",
+          "kite",
+          "bird"
+        ]
+      },
+      "no_sharpen": {
+        "count": 4,
+        "mean_confidence": 0.803093671798706,
+        "vs_reference": {
+          "matched": 4,
+          "n_test": 4,
+          "n_ref": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "tie",
+          "kite",
+          "bird",
+          "tie"
+        ]
+      },
+      "linear_tone": {
+        "count": 4,
+        "mean_confidence": 0.7839488983154297,
+        "vs_reference": {
+          "matched": 4,
+          "n_test": 4,
+          "n_ref": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "tie",
+          "tie",
+          "bird",
+          "kite"
+        ]
+      }
+    },
+    "DSC_2252": {
+      "camera_jpeg": {
+        "count": 2,
+        "mean_confidence": 0.9100391864776611,
+        "labels": [
+          "mouse",
+          "laptop"
+        ]
+      },
+      "ours": {
+        "count": 2,
+        "mean_confidence": 0.8414211273193359,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "mouse",
+          "laptop"
+        ]
+      },
+      "minimal": {
+        "count": 2,
+        "mean_confidence": 0.8358221054077148,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "mouse",
+          "laptop"
+        ]
+      },
+      "no_denoise": {
+        "count": 2,
+        "mean_confidence": 0.9354630708694458,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "mouse",
+          "laptop"
+        ]
+      },
+      "no_ccm": {
+        "count": 2,
+        "mean_confidence": 0.8145420551300049,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "mouse",
+          "laptop"
+        ]
+      },
+      "no_sharpen": {
+        "count": 2,
+        "mean_confidence": 0.8406505584716797,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "mouse",
+          "laptop"
+        ]
+      },
+      "linear_tone": {
+        "count": 2,
+        "mean_confidence": 0.7482247352600098,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "mouse",
+          "laptop"
+        ]
+      }
+    },
+    "DSC_2253": {
+      "camera_jpeg": {
+        "count": 1,
+        "mean_confidence": 0.9324105978012085,
+        "labels": [
+          "cell phone"
+        ]
+      },
+      "ours": {
+        "count": 1,
+        "mean_confidence": 0.9508115649223328,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "cell phone"
+        ]
+      },
+      "minimal": {
+        "count": 1,
+        "mean_confidence": 0.5949402451515198,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "cell phone"
+        ]
+      },
+      "no_denoise": {
+        "count": 1,
+        "mean_confidence": 0.9552584886550903,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "cell phone"
+        ]
+      },
+      "no_ccm": {
+        "count": 1,
+        "mean_confidence": 0.9580766558647156,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "cell phone"
+        ]
+      },
+      "no_sharpen": {
+        "count": 1,
+        "mean_confidence": 0.9506739377975464,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "cell phone"
+        ]
+      },
+      "linear_tone": {
+        "count": 1,
+        "mean_confidence": 0.6703871488571167,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "cell phone"
+        ]
+      }
+    },
+    "DSC_2254": {
+      "camera_jpeg": {
+        "count": 2,
+        "mean_confidence": 0.823695719242096,
+        "labels": [
+          "dining table",
+          "apple"
+        ]
+      },
+      "ours": {
+        "count": 2,
+        "mean_confidence": 0.9173111915588379,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "apple",
+          "dining table"
+        ]
+      },
+      "minimal": {
+        "count": 2,
+        "mean_confidence": 0.9350093603134155,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "apple",
+          "dining table"
+        ]
+      },
+      "no_denoise": {
+        "count": 2,
+        "mean_confidence": 0.9099587202072144,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "apple",
+          "dining table"
+        ]
+      },
+      "no_ccm": {
+        "count": 2,
+        "mean_confidence": 0.8864748477935791,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "apple",
+          "dining table"
+        ]
+      },
+      "no_sharpen": {
+        "count": 2,
+        "mean_confidence": 0.9172929525375366,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "apple",
+          "dining table"
+        ]
+      },
+      "linear_tone": {
+        "count": 2,
+        "mean_confidence": 0.9363930821418762,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "apple",
+          "dining table"
+        ]
+      }
+    },
+    "DSC_2255": {
+      "camera_jpeg": {
+        "count": 5,
+        "mean_confidence": 0.9580987095832825,
+        "labels": [
+          "fork",
+          "spoon",
+          "cup",
+          "apple",
+          "dining table"
+        ]
+      },
+      "ours": {
+        "count": 5,
+        "mean_confidence": 0.9555872678756714,
+        "vs_reference": {
+          "matched": 5,
+          "n_test": 5,
+          "n_ref": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "cup",
+          "fork",
+          "spoon",
+          "apple",
+          "dining table"
+        ]
+      },
+      "minimal": {
+        "count": 5,
+        "mean_confidence": 0.9572831392288208,
+        "vs_reference": {
+          "matched": 5,
+          "n_test": 5,
+          "n_ref": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "cup",
+          "fork",
+          "apple",
+          "spoon",
+          "dining table"
+        ]
+      },
+      "no_denoise": {
+        "count": 5,
+        "mean_confidence": 0.9704044461250305,
+        "vs_reference": {
+          "matched": 5,
+          "n_test": 5,
+          "n_ref": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "cup",
+          "fork",
+          "spoon",
+          "apple",
+          "dining table"
+        ]
+      },
+      "no_ccm": {
+        "count": 5,
+        "mean_confidence": 0.9175745844841003,
+        "vs_reference": {
+          "matched": 5,
+          "n_test": 5,
+          "n_ref": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "cup",
+          "fork",
+          "spoon",
+          "apple",
+          "dining table"
+        ]
+      },
+      "no_sharpen": {
+        "count": 5,
+        "mean_confidence": 0.9552556872367859,
+        "vs_reference": {
+          "matched": 5,
+          "n_test": 5,
+          "n_ref": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "cup",
+          "fork",
+          "spoon",
+          "apple",
+          "dining table"
+        ]
+      },
+      "linear_tone": {
+        "count": 5,
+        "mean_confidence": 0.9818633198738098,
+        "vs_reference": {
+          "matched": 5,
+          "n_test": 5,
+          "n_ref": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "cup",
+          "fork",
+          "apple",
+          "spoon",
+          "dining table"
         ]
       }
     }
