@@ -115,13 +115,13 @@
   ],
   "gpu_device": "Apple Silicon (onnxruntime CoreMLExecutionProvider)",
   "latency_full_pipeline_ms": [
-    3624.9596587731503,
-    74.3901437958941
+    3585.646041634027,
+    18.835088206037828
   ],
   "slowest_stage_name": "denoise (learned denoiser pipeline, full 5600x3728 frame)",
   "slowest_stage_fraction": [
-    0.7656391596771502,
-    0.021539468277194662
+    0.7720707164758027,
+    0.005716143609327973
   ],
   "_comment_detector": "Three pipelines, same scenes, one fixed confidence threshold. None of these is ground truth; say in the report what you used as reference.",
   "detector_model": "torchvision fasterrcnn_resnet50_fpn_v2 (COCO weights)",
