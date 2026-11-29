@@ -16,6 +16,13 @@ mean confidence, and agreement with the reference rendering (--reference,
 camera_jpeg by default): matched boxes (same class, IoU >= 0.5), precision,
 recall, F1. None of the renderings is ground truth; the report has to say why
 the chosen reference is defensible.
+
+White balance: --wb config (default) uses the config's gains for every scene,
+which is only right if the scenes were lit like the calibration (daylight).
+--wb as-shot uses the white balance the camera recorded in each NEF, so
+"ours" and the camera JPEG start from the same white balance and the
+comparison measures the rest of the processing. The colour matrix is still the
+config's; say so in the report.
 """
 
 import json
@@ -64,6 +71,8 @@ def main():
     ap.add_argument("--max-side", type=int, default=1600, help="downscale before detection (speed)")
     ap.add_argument("--model", default=None, help="learned denoiser for 'ours'")
     ap.add_argument("--iso", type=int, default=None)
+    ap.add_argument("--wb", choices=["config", "as-shot"], default="config",
+                    help="white balance for the raw renderings (see the docstring)")
     args = ap.parse_args()
     cfg, calib = cliutil.load(args)
 
@@ -83,6 +92,10 @@ def main():
         frame = load_raw(raw_path, C.black_rggb(cfg), C.white_level(cfg))
         ctx = build_context(cfg, calib, frame.black_rggb, frame.white, frame.mosaic.shape, "full",
                             iso=args.iso or cliutil.iso_from_path(raw_path))
+        if args.wb == "as-shot":
+            if frame.as_shot_wb is None:
+                raise SystemExit(f"{raw_path.name}: no as-shot white balance in the file")
+            ctx.wb_gains = np.asarray(frame.as_shot_wb, dtype=np.float64)
         base = P.DEFAULT_STEPS
         if args.model:
             from isp.learned.infer import TorchDenoiser
@@ -113,7 +126,7 @@ def main():
                      "mean_confidence": list(mean_std(conf)[:2]) if conf else None}
         if name != args.reference:
             agg[name]["f1_vs_reference"] = list(mean_std(r["vs_reference"]["f1"] for r in rows)[:2])
-    report = {"detector": args.detector, "threshold": args.threshold, "iou": args.iou,
+    report = {"detector": args.detector, "threshold": args.threshold, "iou": args.iou, "white_balance": args.wb,
               "reference": args.reference, "n_scenes": len(per_scene),
               "uncertainty": "std over scenes (ddof=1)", "aggregate": agg, "per_scene": per_scene}
     (res_dir / "detector.json").write_text(json.dumps(report, indent=2))
