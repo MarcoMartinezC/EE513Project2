@@ -15,7 +15,7 @@ CROP      ?= 0                     # e.g. CROP=2048 for fast development runs
 # the detail scene used in the report; DSC_ names carry no ISO, so give it
 DETAIL    ?= $(DATA)/detail/DSC_2223.NEF
 DETAIL_ISO ?= 100
-POOL_RAWS ?= $(wildcard $(DATA)/pool/*.NEF)
+POOL_RAWS ?= $(wildcard $(DATA)/pool/*.NEF) $(DETAIL)
 RUN       ?= runs/dncnn_all_30k
 # single-ISO model for the noise-mismatch study
 RUN_HIGH  ?= runs/dncnn_3200_30k
