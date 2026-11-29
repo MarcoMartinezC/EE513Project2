@@ -458,4 +458,8 @@ Surprise:     "All" compute units with the float32 model gave output bit-identic
 Surprise:     benchmark_pipeline.py takes the ISO from the file name. For DSC_2223.dng it found none:
               the guided run silently skipped the noise model (no GAT, 1513 ms) and the learned run failed.
 Decision:     Pass --iso 100 explicitly; the 1513 ms figure is discarded (re-run: 1308 ± 23 ms).
-Still unsure: Whether the script should read EXIF ISO instead (export_ios_reference.py already does).
+Still unsure: Whether the script should read EXIF ISO instead (export_ios_reference.py already does).## 2026-11-29  Clean pool includes the detail scene
+Found:        The trained models' pool has 19 frames: data/pool (18) plus data/detail/DSC_2223.NEF.
+              The Makefile's pool step took only data/pool; fixed so `make reproduce` matches.
+Effect:       None on reported results: denoisers are scored on the bursts; DSC_2223 is used
+              elsewhere only for demosaic scoring (no learned model) and timing/app equivalence.
