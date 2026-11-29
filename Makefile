@@ -20,7 +20,7 @@ RUN       ?= runs/dncnn_all_30k
 # single-ISO model for the noise-mismatch study
 RUN_HIGH  ?= runs/dncnn_3200_30k
 HIGH_ISO  ?= $(lastword $(ISOS))
-PROJECT1_URL ?= https://github.com/MarcoMartinezC/ECE540-Project1
+PROJECT1_URL ?= https://github.com/MarcoMartinezC/EE513Project1
 LATENCY   ?= latency_$(basename $(notdir $(DETAIL)))_learned.json
 DERIVED   ?= $(DATA)/derived
 

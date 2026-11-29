@@ -1,7 +1,7 @@
 {
   "_README": "EE 513 Project 2. Copy this file into your repository as results2.json and replace every value with your own measurement. Each entry marked [value, uncertainty] is a pair in the units named by the key. Use null for anything you did not measure; do not delete keys, and do not invent an uncertainty you cannot defend. Every PSNR, SSIM and perceptual score must be against the ground truth named in the matching _reference key.",
   "camera": "NIKKOR Z DX 16-50mm f/3.5-6.3 VR",
-  "project1_repository_url": "https://github.com/MarcoMartinezC/ECE540-Project1",
+  "project1_repository_url": "https://github.com/MarcoMartinezC/EE513Project1",
   "_comment_demosaic": "Ground truth is the 2x2-block quarter-resolution image, re-mosaicked, built from the AVERAGED burst rather than a single frame. A single-frame reference carries sensor noise and will rank MHC below bilinear, which is backwards. See the project page.",
   "demosaic_reference": "2x2-block quarter-resolution image of the averaged burst (all frames aligned to frame 0, defect-corrected, white-balanced), re-mosaicked; interior PSNR, peak 1.0",
   "demosaic_reference_frames_averaged": 20,
