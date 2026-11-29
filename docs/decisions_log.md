@@ -374,3 +374,88 @@ Pipeline: before 2371 ± 100 ms -> after ___ ± ___ ms (benchmark_pipeline.py, 5
 Pipeline: before 2371 ± 100 ms -> after 1348 ± 55 ms (1.76x; benchmark_pipeline.py, 5 runs, DSC_2223).
           Measured on the Mac: demosaic 1009 -> 305 ms (3.3x), defects 265 -> 40 ms (6.6x), tone 230 -> 125 ms (1.8x).
           The guided denoiser (504 ms, 37 %) is now the largest stage, then demosaic (305 ms) and sharpen (252 ms).
+
+## 2026-11-27  Detector comparison: indoor set (lamp light)
+
+Scenes:     DSC_2242-2247 (6 scenes, warm lamp light), Faster R-CNN ResNet-50 FPN v2 (COCO), threshold 0.5.
+WB:         as-shot (camera's own estimate per scene); colour matrix is the daylight one.
+Findings:   - minimal (linear, dark) has the fewest detections and lowest confidence (bird 0.82 vs 1.00):
+              brightness/tone matters most to the detector.
+            - colour rendering changes labels: acorn = "orange" 0.84 (camera JPEG) vs "sports ball" 0.87 (ours).
+            - camera JPEG's contrast/saturation finds the small logo face ("person" 0.69); ours does not.
+            - pumpkin and acorn are not COCO classes: the pumpkin scene scores zero everywhere and
+              cannot discriminate between pipelines.
+Limitation: daylight CCM under lamp light; ours is darker and yellow-green relative to the JPEG.
+Next:       outdoor daylight set with COCO objects; run --wb config and --wb as-shot.
+
+
+## 2026-11-27  Late capture decisions
+Decision:     Daylight (window, overcast) for the bursts instead of the desk lamp.
+Rejected:     The lamp: banding metric 15.9 at ISO 800 from flicker at fast shutters.
+Verified by:  Burst gain vs flat-pair gain: 0.401 vs 0.399 (ISO 800), 0.101 vs 0.1004 (ISO 3200).
+              ISO 100 reads 2.81 vs 3.08 e⁻/DN: daylight drifted 0.41 % (paper patch +1.5 % across
+              the burst), which inflates temporal variance. The flat-pair value is used.
+Still unsure: Whether a steadier light would bring the ISO 100 burst estimate to 3.08.
+
+Decision:     No burst of the detail scene; it is scored against a single-frame 2×2 reference.
+Rejected:     Another capture session for it.
+Verified by:  The −0.82 dB (MHC − bilinear) is stated as noise + colour-edge error together; crops show
+              MHC losing at a grey-to-red edge and winning at grey edges.
+
+Decision:     Keep the sky-flat shading with its 3.87 % rms upright/rotated difference as the uncertainty.
+Rejected:     Screen flats (underexposed, non-uniform); more recapture rounds.
+
+Decision:     Rejected raw files deleted rather than kept in data/rejected/ (~5 GB). This log records
+              what was rejected and why.
+
+Decision:     Learned models trained for 30,000 steps.
+Rejected:     3,000 steps: undertrained (lost to the guided filter at ISO 100).
+Verified by:  All-ISO model beats guided at every ISO (+0.92 / +1.76 / +1.24 dB display, paired).
+
+## 2026-11-28  iOS port: run the pipeline on device from Z 50 captures
+Decision:     Convert NEF → uncompressed DNG (Adobe DNG Converter) and read that on the phone.
+Rejected:     A NEF decoder on iOS (LibRaw build); exporting the mosaic as a bare binary (less of an app).
+Verified by:  scripts/check_dng.py: same size, CFA phase and as-shot WB; 0 DN difference over all
+              20,876,800 sites. The DNG's WhiteLevel is 15520 (NEF: 16383); both sides use the configured
+              16383, so the comparison is unaffected.
+AI use:       Claude wrote the exporter, DNG reader, Metal kernels, Core ML wrapper and app. I built and
+              ran it on both devices and checked every stage against Python (below).
+Still unsure: Whether the Z 50 actually saturates near 15520 DN (check a blown-highlight frame).
+
+Decision:     Ship shading as the degree-6 polynomial (refit of 1/gain), not the 70 MB gain map.
+Verified by:  Reconstruction error 6.9e-8 relative (printed by export_ios_bundle.py).
+
+Decision:     Verify the app against Python after every stage at 3,656 probe pixels (all border bands),
+              plus a full-frame comparison of the 16-bit output.
+Verified by:  Black level and defects agree to 1.2e-7 on both devices. Full frame: guided 106.2 dB,
+              learned float32 118.4 dB (CPU and GPU), 0.007-0.12 % of pixels differ at 8 bits.
+Surprise:     The guided filter failed its first tolerance (2e-6) at 1.9e-5. The tolerance came from a
+              numpy emulation with float32 sums (2e-6). On the GPU, division is not exactly rounded and
+              var = mean(y²) − mean(y)² with y up to ~440 after the GAT amplifies it. Tolerance set to
+              5e-5 with that reason recorded; later stages show the difference does not grow.
+
+Decision:     Convert the Core ML model with exactly the 9 tile shapes the app uses (EnumeratedShapes),
+              one 8-channel input; autorelease pool per tile; sharpening reuses guided-filter buffers.
+Rejected:     A flexible input range up to 1024 px (the first conversion).
+Verified by:  The first version was killed on the iPhone at the 3.4 GB memory limit inside Core ML
+              (CPU+GPU and Neural Engine). After the change all compute units ran. Tile shapes
+              checked equal to the Python tiler's (tests/test_ios_port.py).
+
+Decision:     Report device timings from the Release build only.
+Verified by:  The Debug build took 4.1-5.2 s for the learned stage on every compute unit: the
+              time was the Swift copy loops, not the model. Release (with rewritten loops): fill 20-27 ms,
+              Core ML 134-817 ms, copy 10-18 ms per frame, depending on compute unit.
+
+Decision:     Report the float16 Neural Engine path as a speed/accuracy trade-off, not as "equivalent".
+Verified by:  iPhone / iPad: 247 / 249 ms per frame vs 449 / 421 ms on the GPU in float32, at 69.9 / 69.2 dB
+              vs 118 dB from Python; 15 % of pixels move one 8-bit level, small colour bias.
+Surprise:     An iPad run with the first (flexible-shape) conversion measured 74.5 dB. Float16 error
+              depends on how Core ML compiles and places the model; it must be measured per model and device.
+Surprise:     "All" compute units with the float32 model gave output bit-identical to CPU+GPU and ran
+              35 % slower: Core ML kept it off the Neural Engine.
+
+## 2026-11-28  Benchmark ISO for files without ISO in the name
+Surprise:     benchmark_pipeline.py takes the ISO from the file name. For DSC_2223.dng it found none:
+              the guided run silently skipped the noise model (no GAT, 1513 ms) and the learned run failed.
+Decision:     Pass --iso 100 explicitly; the 1513 ms figure is discarded (re-run: 1308 ± 23 ms).
+Still unsure: Whether the script should read EXIF ISO instead (export_ios_reference.py already does).

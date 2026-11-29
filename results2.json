@@ -1,0 +1,154 @@
+{
+  "_README": "EE 513 Project 2. Copy this file into your repository as results2.json and replace every value with your own measurement. Each entry marked [value, uncertainty] is a pair in the units named by the key. Use null for anything you did not measure; do not delete keys, and do not invent an uncertainty you cannot defend. Every PSNR, SSIM and perceptual score must be against the ground truth named in the matching _reference key.",
+  "camera": "NIKKOR Z DX 16-50mm f/3.5-6.3 VR",
+  "project1_repository_url": "https://github.com/MarcoMartinezC/EE513Project1",
+  "_comment_demosaic": "Ground truth is the 2x2-block quarter-resolution image, re-mosaicked, built from the AVERAGED burst rather than a single frame. A single-frame reference carries sensor noise and will rank MHC below bilinear, which is backwards. See the project page.",
+  "demosaic_reference": "2x2-block quarter-resolution image of the averaged burst (all frames aligned to frame 0, defect-corrected, white-balanced), re-mosaicked; interior PSNR, peak 1.0",
+  "demosaic_reference_frames_averaged": 20,
+  "n_demosaic_test_images": 1,
+  "demosaic_psnr_bilinear_db": [
+    61.96329952571379,
+    0.2472381533191776
+  ],
+  "demosaic_psnr_mhc_db": [
+    62.05464211205292,
+    0.20766970701864026
+  ],
+  "demosaic_ssim_bilinear": [
+    0.9995455741882324,
+    null
+  ],
+  "demosaic_ssim_mhc": [
+    0.9995067715644836,
+    null
+  ],
+  "_comment_ablation": "Cost in PSNR of moving or removing each stage, against the correct pipeline. Positive means the correct order is better. At least three stages.",
+  "ablation_stage_1_name": "black level (ISO 800)",
+  "ablation_stage_1_change": "removed",
+  "ablation_stage_1_psnr_cost_db": [
+    29.42764378007325,
+    0.06418595112973219
+  ],
+  "ablation_stage_2_name": "lens shading correction (ISO 800)",
+  "ablation_stage_2_change": "removed",
+  "ablation_stage_2_psnr_cost_db": [
+    17.204940929763687,
+    0.056541662773043254
+  ],
+  "ablation_stage_3_name": "white balance (ISO 800)",
+  "ablation_stage_3_change": "moved after demosaic",
+  "ablation_stage_3_psnr_cost_db": [
+    0.5751299565553163,
+    0.009350390322052057
+  ],
+  "_comment_denoise": "Ground truth is the averaged burst. Report the residual noise you estimate is left in it.",
+  "denoise_reference": "leave-one-out mean of the other 19 frames of a static-scene burst, aligned to the test frame (never resampled), defect-corrected; packed Bayer, normalised, peak 1.0",
+  "denoise_ground_truth_frames_averaged": 19,
+  "denoise_reference_residual_noise_dn": [
+    18.851119835133883,
+    3.5245328874202553
+  ],
+  "denoise_test_iso": 3200,
+  "n_denoise_test_pairs": 8,
+  "denoise_psnr_noisy_db": [
+    43.342774545543875,
+    0.008737487513179328
+  ],
+  "denoise_classical_method": "guided filter (He et al. 2013), each Bayer plane its own guide, after a generalised Anscombe transform from the noise model; r = 2, eps_scale = 16 tuned on frame 19 (not scored)",
+  "denoise_psnr_classical_db": [
+    52.68733809056152,
+    0.07221354046327513
+  ],
+  "denoise_ssim_classical": [
+    0.9957147911190987,
+    9.319137502108878e-05
+  ],
+  "denoise_psnr_learned_db": [
+    54.363907678306305,
+    0.11926253531400813
+  ],
+  "denoise_ssim_learned": [
+    0.9967097640037537,
+    9.80129573964517e-05
+  ],
+  "perceptual_metric_name": "LPIPS (AlexNet, torchmetrics), display sRGB",
+  "perceptual_classical": [
+    0.16757447086274624,
+    0.0029808439962122012
+  ],
+  "perceptual_learned": [
+    0.1970835980027914,
+    0.005686761187310248
+  ],
+  "_comment_model": "The learned stage itself.",
+  "learned_model_architecture": "DnCNN-style residual CNN, 8 3x3 conv layers, 32 channels, ReLU; input packed RGGB + per-pixel noise-std map (8 channels)",
+  "learned_model_parameters": 58980,
+  "training_pairs_source": "synthetic: Poisson-Gaussian noise from the measured noise model (flat and dark pairs) added to 19 ISO 100 frames of other scenes, 2x2-binned; fresh noise per patch",
+  "n_training_pairs": 480000,
+  "training_noise_levels_iso": [
+    100,
+    800,
+    3200
+  ],
+  "training_loss": "MSE (L2)",
+  "conversion_gain_used_dn_per_e": [
+    9.9601593625498,
+    0.28769384612942644
+  ],
+  "read_noise_used_e": [
+    1.1609252,
+    0.03420075741164222
+  ],
+  "_comment_latency": "Mean over repeated runs with a spread, first run discarded.",
+  "export_format": "ONNX (opset 18), onnxruntime",
+  "latency_image_size_px": [
+    2048,
+    2048
+  ],
+  "latency_learned_stage_cpu_ms": [
+    246.91988324775593,
+    35.39778242316537
+  ],
+  "latency_learned_stage_gpu_ms": [
+    145.9130291492329,
+    24.84237040666724
+  ],
+  "gpu_device": "Apple Silicon (onnxruntime CoreMLExecutionProvider)",
+  "latency_full_pipeline_ms": [
+    3624.9596587731503,
+    74.3901437958941
+  ],
+  "slowest_stage_name": "denoise (learned denoiser pipeline, full 5600x3728 frame)",
+  "slowest_stage_fraction": [
+    0.7656391596771502,
+    0.021539468277194662
+  ],
+  "_comment_detector": "Three pipelines, same scenes, one fixed confidence threshold. None of these is ground truth; say in the report what you used as reference.",
+  "detector_model": "torchvision fasterrcnn_resnet50_fpn_v2 (COCO weights)",
+  "detector_confidence_threshold": 0.5,
+  "n_detector_scenes": 6,
+  "detections_phone_isp": 9,
+  "detections_my_isp": 6,
+  "detections_raw_minimal": 4,
+  "detector_mean_confidence_phone_isp": [
+    0.867041265964508,
+    0.14124733374652437
+  ],
+  "detector_mean_confidence_my_isp": [
+    0.9086032509803772,
+    0.1429955380931283
+  ],
+  "detector_mean_confidence_raw_minimal": [
+    0.891099140048027,
+    0.12859317092630804
+  ],
+  "detector_agreement_my_isp_vs_phone": [
+    0.8555555555555555,
+    0.1655518269527927
+  ],
+  "detector_agreement_raw_minimal_vs_phone": [
+    0.6944444444444443,
+    0.40023141454061945
+  ],
+  "detector_agreement_definition": "F1 of greedy one-to-one matching against the camera JPEG's detections (highest score first), same COCO class and IoU >= 0.5, both at confidence >= 0.5; boxes in normalised image coordinates; mean \u00b1 std over scenes (white balance: as-shot)"
+}

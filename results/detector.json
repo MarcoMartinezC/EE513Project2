@@ -1,0 +1,690 @@
+{
+  "detector": "fasterrcnn_resnet50_fpn_v2",
+  "threshold": 0.5,
+  "iou": 0.5,
+  "white_balance": "as-shot",
+  "reference": "camera_jpeg",
+  "n_scenes": 6,
+  "uncertainty": "std over scenes (ddof=1)",
+  "aggregate": {
+    "camera_jpeg": {
+      "count_per_scene": [
+        1.5,
+        1.0488088481701516
+      ],
+      "mean_confidence": [
+        0.867041265964508,
+        0.14124733374652437
+      ]
+    },
+    "ours": {
+      "count_per_scene": [
+        1.0,
+        0.6324555320336759
+      ],
+      "mean_confidence": [
+        0.9086032509803772,
+        0.1429955380931283
+      ],
+      "f1_vs_reference": [
+        0.8555555555555555,
+        0.1655518269527927
+      ]
+    },
+    "minimal": {
+      "count_per_scene": [
+        0.6666666666666666,
+        0.5163977794943223
+      ],
+      "mean_confidence": [
+        0.891099140048027,
+        0.12859317092630804
+      ],
+      "f1_vs_reference": [
+        0.6944444444444443,
+        0.40023141454061945
+      ]
+    },
+    "no_denoise": {
+      "count_per_scene": [
+        0.8333333333333334,
+        0.408248290463863
+      ],
+      "mean_confidence": [
+        0.9632297277450561,
+        0.05136653145562172
+      ],
+      "f1_vs_reference": [
+        0.8055555555555555,
+        0.22152668930418762
+      ]
+    },
+    "no_ccm": {
+      "count_per_scene": [
+        1.0,
+        0.6324555320336759
+      ],
+      "mean_confidence": [
+        0.8917877197265625,
+        0.10458562657946259
+      ],
+      "f1_vs_reference": [
+        0.8611111111111112,
+        0.22152668930418762
+      ]
+    },
+    "no_sharpen": {
+      "count_per_scene": [
+        1.0,
+        0.6324555320336759
+      ],
+      "mean_confidence": [
+        0.9089851975440979,
+        0.14243932470951992
+      ],
+      "f1_vs_reference": [
+        0.8555555555555555,
+        0.1655518269527927
+      ]
+    },
+    "linear_tone": {
+      "count_per_scene": [
+        0.6666666666666666,
+        0.5163977794943223
+      ],
+      "mean_confidence": [
+        0.8232978731393814,
+        0.20629691494177227
+      ],
+      "f1_vs_reference": [
+        0.6944444444444443,
+        0.40023141454061945
+      ]
+    }
+  },
+  "per_scene": {
+    "DSC_2242": {
+      "camera_jpeg": {
+        "count": 2,
+        "mean_confidence": 0.8830875158309937,
+        "labels": [
+          "cup",
+          "dining table"
+        ]
+      },
+      "ours": {
+        "count": 1,
+        "mean_confidence": 0.9997183680534363,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "labels": [
+          "cup"
+        ]
+      },
+      "minimal": {
+        "count": 1,
+        "mean_confidence": 0.999413251876831,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "labels": [
+          "cup"
+        ]
+      },
+      "no_denoise": {
+        "count": 1,
+        "mean_confidence": 0.9995525479316711,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "labels": [
+          "cup"
+        ]
+      },
+      "no_ccm": {
+        "count": 2,
+        "mean_confidence": 0.7742904424667358,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "cup",
+          "dining table"
+        ]
+      },
+      "no_sharpen": {
+        "count": 1,
+        "mean_confidence": 0.9997246861457825,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "labels": [
+          "cup"
+        ]
+      },
+      "linear_tone": {
+        "count": 1,
+        "mean_confidence": 0.9993650317192078,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "labels": [
+          "cup"
+        ]
+      }
+    },
+    "DSC_2243": {
+      "camera_jpeg": {
+        "count": 1,
+        "mean_confidence": 0.999173104763031,
+        "labels": [
+          "cup"
+        ]
+      },
+      "ours": {
+        "count": 1,
+        "mean_confidence": 0.9994303584098816,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "cup"
+        ]
+      },
+      "minimal": {
+        "count": 1,
+        "mean_confidence": 0.9982118606567383,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "cup"
+        ]
+      },
+      "no_denoise": {
+        "count": 1,
+        "mean_confidence": 0.9992803931236267,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "cup"
+        ]
+      },
+      "no_ccm": {
+        "count": 1,
+        "mean_confidence": 0.9993962049484253,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "cup"
+        ]
+      },
+      "no_sharpen": {
+        "count": 1,
+        "mean_confidence": 0.999421238899231,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "cup"
+        ]
+      },
+      "linear_tone": {
+        "count": 1,
+        "mean_confidence": 0.9984489679336548,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "cup"
+        ]
+      }
+    },
+    "DSC_2244": {
+      "camera_jpeg": {
+        "count": 1,
+        "mean_confidence": 0.9990779161453247,
+        "labels": [
+          "bird"
+        ]
+      },
+      "ours": {
+        "count": 1,
+        "mean_confidence": 0.9992749094963074,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "bird"
+        ]
+      },
+      "minimal": {
+        "count": 1,
+        "mean_confidence": 0.8233805298805237,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "bird"
+        ]
+      },
+      "no_denoise": {
+        "count": 1,
+        "mean_confidence": 0.999561607837677,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "bird"
+        ]
+      },
+      "no_ccm": {
+        "count": 1,
+        "mean_confidence": 0.9995424747467041,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "bird"
+        ]
+      },
+      "no_sharpen": {
+        "count": 1,
+        "mean_confidence": 0.9992740750312805,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "bird"
+        ]
+      },
+      "linear_tone": {
+        "count": 1,
+        "mean_confidence": 0.6941676139831543,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "labels": [
+          "bird"
+        ]
+      }
+    },
+    "DSC_2245": {
+      "camera_jpeg": {
+        "count": 0,
+        "mean_confidence": NaN,
+        "labels": []
+      },
+      "ours": {
+        "count": 0,
+        "mean_confidence": NaN,
+        "vs_reference": {
+          "matched": 0,
+          "n_test": 0,
+          "n_ref": 0,
+          "precision": NaN,
+          "recall": NaN,
+          "f1": 1.0
+        },
+        "labels": []
+      },
+      "minimal": {
+        "count": 0,
+        "mean_confidence": NaN,
+        "vs_reference": {
+          "matched": 0,
+          "n_test": 0,
+          "n_ref": 0,
+          "precision": NaN,
+          "recall": NaN,
+          "f1": 1.0
+        },
+        "labels": []
+      },
+      "no_denoise": {
+        "count": 0,
+        "mean_confidence": NaN,
+        "vs_reference": {
+          "matched": 0,
+          "n_test": 0,
+          "n_ref": 0,
+          "precision": NaN,
+          "recall": NaN,
+          "f1": 1.0
+        },
+        "labels": []
+      },
+      "no_ccm": {
+        "count": 0,
+        "mean_confidence": NaN,
+        "vs_reference": {
+          "matched": 0,
+          "n_test": 0,
+          "n_ref": 0,
+          "precision": NaN,
+          "recall": NaN,
+          "f1": 1.0
+        },
+        "labels": []
+      },
+      "no_sharpen": {
+        "count": 0,
+        "mean_confidence": NaN,
+        "vs_reference": {
+          "matched": 0,
+          "n_test": 0,
+          "n_ref": 0,
+          "precision": NaN,
+          "recall": NaN,
+          "f1": 1.0
+        },
+        "labels": []
+      },
+      "linear_tone": {
+        "count": 0,
+        "mean_confidence": NaN,
+        "vs_reference": {
+          "matched": 0,
+          "n_test": 0,
+          "n_ref": 0,
+          "precision": NaN,
+          "recall": NaN,
+          "f1": 1.0
+        },
+        "labels": []
+      }
+    },
+    "DSC_2246": {
+      "camera_jpeg": {
+        "count": 2,
+        "mean_confidence": 0.6750055551528931,
+        "labels": [
+          "orange",
+          "sports ball"
+        ]
+      },
+      "ours": {
+        "count": 1,
+        "mean_confidence": 0.8719428181648254,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "labels": [
+          "sports ball"
+        ]
+      },
+      "minimal": {
+        "count": 0,
+        "mean_confidence": NaN,
+        "vs_reference": {
+          "matched": 0,
+          "n_test": 0,
+          "n_ref": 2,
+          "precision": NaN,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "labels": []
+      },
+      "no_denoise": {
+        "count": 1,
+        "mean_confidence": 0.9276739954948425,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "labels": [
+          "sports ball"
+        ]
+      },
+      "no_ccm": {
+        "count": 1,
+        "mean_confidence": 0.8742191791534424,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "labels": [
+          "sports ball"
+        ]
+      },
+      "no_sharpen": {
+        "count": 1,
+        "mean_confidence": 0.8726133704185486,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "labels": [
+          "sports ball"
+        ]
+      },
+      "linear_tone": {
+        "count": 0,
+        "mean_confidence": NaN,
+        "vs_reference": {
+          "matched": 0,
+          "n_test": 0,
+          "n_ref": 2,
+          "precision": NaN,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "labels": []
+      }
+    },
+    "DSC_2247": {
+      "camera_jpeg": {
+        "count": 3,
+        "mean_confidence": 0.7788622379302979,
+        "labels": [
+          "dining table",
+          "mouse",
+          "person"
+        ]
+      },
+      "ours": {
+        "count": 2,
+        "mean_confidence": 0.6726498007774353,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 3,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8
+        },
+        "labels": [
+          "mouse",
+          "dining table"
+        ]
+      },
+      "minimal": {
+        "count": 1,
+        "mean_confidence": 0.7433909177780151,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 3,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        },
+        "labels": [
+          "mouse"
+        ]
+      },
+      "no_denoise": {
+        "count": 1,
+        "mean_confidence": 0.8900800943374634,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 3,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        },
+        "labels": [
+          "mouse"
+        ]
+      },
+      "no_ccm": {
+        "count": 1,
+        "mean_confidence": 0.8114902973175049,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 3,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        },
+        "labels": [
+          "mouse"
+        ]
+      },
+      "no_sharpen": {
+        "count": 2,
+        "mean_confidence": 0.673892617225647,
+        "vs_reference": {
+          "matched": 2,
+          "n_test": 2,
+          "n_ref": 3,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8
+        },
+        "labels": [
+          "mouse",
+          "dining table"
+        ]
+      },
+      "linear_tone": {
+        "count": 1,
+        "mean_confidence": 0.6012098789215088,
+        "vs_reference": {
+          "matched": 1,
+          "n_test": 1,
+          "n_ref": 3,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        },
+        "labels": [
+          "mouse"
+        ]
+      }
+    }
+  }
+}
