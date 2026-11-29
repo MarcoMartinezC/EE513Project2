@@ -1,0 +1,19 @@
+# Raw captures and everything derived from them stay out of git (size; public repo).
+# Where they live is documented in data/README.md.
+data/*
+!data/README.md
+runs/
+*.onnx
+*.onnx.data
+*.pt
+*.npz
+__pycache__/
+*.egg-info/
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+# iOS port: regenerated or large
+results/ios/*.png
+*.mlpackage/
+ios/**/xcuserdata/
+ios/**/DerivedData/

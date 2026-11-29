@@ -1,0 +1,4 @@
+ISPRaw/Models/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+DerivedData/
